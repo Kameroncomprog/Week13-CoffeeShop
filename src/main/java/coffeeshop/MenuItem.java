@@ -31,7 +31,7 @@ public class MenuItem {
     }
     // public method String named toString that has no parameters and returns private variable name + str concadenation  - $ while being string formatted and calls getPrice variable
     public String toString(){
-        return this.name + "- $ " + String.format("%.2f", getPrice());
+        return this.name + " - $" + String.format("%.2f", getPrice());
     }
 
 }
