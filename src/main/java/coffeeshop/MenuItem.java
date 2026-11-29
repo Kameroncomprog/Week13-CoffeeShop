@@ -9,26 +9,29 @@ package coffeeshop;
 //
 // Then drag check/coffeeshop/MenuItemTest.java into src/test/java/coffeeshop/ and run it.
 // Commit message when it is all green:  step 1: MenuItem
-
 public class MenuItem {
-    private String name;
-    private double price;
+    public String name;
+    public double price;
 
     MenuItem(String name, double price){
-    this.name = name;
-    this.price = price;
+        this.name = name;
+        this.price = price;
     }
+    // method String called getName that returns the value this.name what it is doing is calling the private string variable name in this method.
     String getName(){
-    return this.name;
+        return this.name;
     }
-    Double getPrice(){
-    return this.price;
+    //Double method called getPrice that has no parameters and returns the private variable price
+    double getPrice(){
+        return this.price;
     }
+    // boolean condition method isDrink that has no parameters and returns false
     boolean isDrink(){
-    return false;
+        return false;
     }
+    // public method String named toString that has no parameters and returns private variable name + str concadenation  - $ while being string formatted and calls getPrice variable
     public String toString(){
-    return this.name + "- $ " + String.format("%.2f", getPrice());
+        return this.name + "- $ " + String.format("%.2f", getPrice());
     }
 
 }
