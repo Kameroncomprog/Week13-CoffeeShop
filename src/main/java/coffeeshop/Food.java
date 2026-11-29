@@ -3,7 +3,7 @@ package coffeeshop;
 // STEP 2 · Food: a MenuItem that can be heated up for 50 cents.
 //
 // Open UML.md and find "Step 2 · Food extends MenuItem".
-// First change the class line below to:   public class Food extends MenuItem {
+// First change the class line below to:   public class Food extends MenuItem {}
 //
 //   1 constant:      HEAT_FEE   (public static final double)
 //   1 private field: heated
@@ -16,15 +16,19 @@ package coffeeshop;
 public class Food extends MenuItem {
 
     public static final double HEAT_FEE = 0.50;
-    private boolean heated;
+    private final boolean heated;
+
+    // Constructor that initializes the food's name, price, and heated status.
     public Food(String name, double price, boolean heated) {
         super(name, price);
         this.heated = heated;
     }
+
     // Returns whether the food item is heated.
     public boolean isHeated() {
         return this.heated;
     }
+
     // Returns the original price plus the heating fee if the food is heated.
     @Override
     public double getPrice() {
@@ -34,9 +38,14 @@ public class Food extends MenuItem {
             return super.getPrice();
         }
     }
-    // Returns the food's name and price formatted to two decimal places.
+
+    // Returns the food's name, heated status if applicable, and formatted price.
     @Override
     public String toString() {
-        return getName() + " - $" + String.format("%.2f", getPrice());
+        if (isHeated()) {
+            return getName() + ", heated - $" + String.format("%.2f", getPrice());
+        } else {
+            return super.toString();
+        }
     }
 }
