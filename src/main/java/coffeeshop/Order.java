@@ -16,20 +16,25 @@ import java.util.ArrayList;
 // Then drag check/coffeeshop/OrderTest.java into src/test/java/coffeeshop/ and run it.
 // Commit message:  step 4: Order
 
+
+
 public class Order {
 
     public static final String COUPON_CODE = "HORNET10";
     public static final int COUPON_PERCENT = 10;
+
     private static int nextOrderNumber = 1;
-    private int orderNumber;
-    private ArrayList<MenuItem> items;
+
+    private final int orderNumber;
+    private final ArrayList<MenuItem> items;
     private int discountPercent;
 
+    // Constructor that creates a new order and assigns it a unique order number.
     public Order() {
         this.orderNumber = nextOrderNumber;
         nextOrderNumber++;
 
-        this.items = new ArrayList<MenuItem>();
+        this.items = new ArrayList<>();
         this.discountPercent = 0;
     }
 
@@ -43,11 +48,12 @@ public class Order {
         items.add(item);
     }
 
-    // Removes an item using its position in the order.
+    // Removes an item using its position in the order and returns true if successful.
     public boolean removeItem(int number) {
         if (number < 1 || number > items.size()) {
             return false;
         }
+
         items.remove(number - 1);
         return true;
     }
@@ -75,7 +81,7 @@ public class Order {
 
     // Checks whether the coupon code is valid and applies the discount.
     public boolean applyCoupon(String code) {
-        if (COUPON_CODE.equals(code)) {
+        if (code != null && COUPON_CODE.equalsIgnoreCase(code.trim())) {
             discountPercent = COUPON_PERCENT;
             return true;
         }
@@ -90,23 +96,31 @@ public class Order {
 
     // Calculates the final total after applying the discount and tip.
     public double getTotal(int tipPercent) {
+        if (tipPercent < 0) {
+            tipPercent = 0;
+        }
+
         double discountedSubtotal = getSubtotal() - getDiscount();
 
         return discountedSubtotal + (discountedSubtotal * tipPercent / 100.0);
     }
 
-    // Returns a String representation of the order.
+    // Returns a formatted String representation of the order and its items.
     @Override
     public String toString() {
-        String result = "Order #" + orderNumber + "\n";
+        StringBuilder result = new StringBuilder("Order #" + orderNumber + "\n");
 
         for (int i = 0; i < items.size(); i++) {
-            result += (i + 1) + ". " + items.get(i).toString() + "\n";
+            result.append("  ").append(i + 1).append(". ").append(items.get(i).toString()).append("\n");
         }
-        result += "Subtotal: $" + String.format("%.2f", getSubtotal());
-        result += "\nDiscount: $" + String.format("%.2f", getDiscount());
 
-        return result;
+        result.append("  Subtotal: $").append(String.format("%.2f", getSubtotal()));
+
+        if (discountPercent > 0) {
+            result.append("\n  Discount: -$").append(String.format("%.2f", getDiscount()));
+        }
+
+        return result.toString();
     }
 }
 
