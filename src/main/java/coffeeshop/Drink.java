@@ -15,22 +15,33 @@ package coffeeshop;
 // Commit message (after Food is green too):  step 2: Drink and Food
 
 public class Drink extends MenuItem {
+
     public static final double MEDIUM_UPCHARGE = 0.50;
     public static final double LARGE_UPCHARGE = 1.00;
 
     private char size;
 
+    // Constructor that initializes the drink's name, price, and size.
     public Drink(String name, double price, char size) {
         super(name, price);
         this.size = Character.toUpperCase(size);
+
         if (this.size != 'M' && this.size != 'L') {
             this.size = 'S';
         }
     }
+
     // Returns the drink's size.
     public char getSize() {
         return this.size;
     }
+
+    // Returns true because this menu item is a drink.
+    @Override
+    public boolean isDrink() {
+        return true;
+    }
+
     // Returns the original price plus the additional charge for the drink's size.
     @Override
     public double getPrice() {
@@ -42,4 +53,12 @@ public class Drink extends MenuItem {
             return super.getPrice();
         }
     }
+
+    // Returns the drink's name, size, and price.
+    @Override
+    public String toString() {
+        return super.getName() + " (" + this.size + ") - $"
+                + String.format("%.2f", getPrice());
+    }
 }
+
